@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis ahorros | Gestión financiera personal</title>
+  <meta name="description" content="Aplicación móvil para registrar tus consumos diarios, visualizar tus gastos y organizar tus metas de ahorro de forma sencilla.">
+  <meta name="theme-color" content="#0A1F7D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#EEF3FD',
+              100: '#DCE7FB',
+              500: '#1D6FD1',
+              600: '#175CB3',
+              700: '#0A1F7D',
+              800: '#08186A',
+              900: '#06125A'
+            }
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06)',
+            lift: '0 2px 4px rgba(15,23,42,.05), 0 18px 40px rgba(10,31,125,.12)'
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@0.294.0/dist/umd/lucide.min.js"></script>
+  <style>
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body { font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; background: #FFFFFF; color: #475569; -webkit-font-smoothing: antialiased; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .img-wrap { background: linear-gradient(135deg, #DCE7FB 0%, #F3F4F6 100%); }
+    .grid-bg { background-image: radial-gradient(circle at 1px 1px, rgba(10,31,125,.08) 1px, transparent 0); background-size: 28px 28px; }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .floaty { animation: floaty 6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .floaty { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-600 antialiased">
+
+  <header class="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <nav class="mx-auto max-w-6xl rounded-2xl border border-slate-200 bg-white/80 shadow-soft backdrop-blur-xl" aria-label="Navegación principal">
+      <div class="flex items-center justify-between px-4 py-3 sm:px-6">
+        <a href="#inicio" class="flex items-center gap-2 text-brand-700">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 text-white">
+            <i data-lucide="piggy-bank" class="h-4 w-4"></i>
+          </span>
+          <span class="text-lg font-extrabold tracking-tight">Mis ahorros</span>
+        </a>
+
+        <div class="hidden items-center gap-8 md:flex">
+          <a href="#caracteristicas" class="text-sm font-medium text-slate-600 transition-all duration-300 hover:text-brand-700">Características</a>
+          <a href="#como-funciona" class="text-sm font-medium text-slate-600 transition-all duration-300 hover:text-brand-700">Cómo funciona</a>
+          <a href="#consejos" class="text-sm font-medium text-slate-600 transition-all duration-300 hover:text-brand-700">Consejos de finanzas</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="#registro" class="hidden rounded-xl bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-lift md:inline-flex">Comenzar ahora</a>
+          <button id="menu-btn" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-brand-700 transition-all duration-300 hover:bg-slate-50 md:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+            <i data-lucide="menu" id="icon-open" class="h-5 w-5"></i>
+            <i data-lucide="x" id="icon-close" class="hidden h-5 w-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden border-t border-slate-200 px-4 pb-4 pt-2 md:hidden">
+        <a href="#caracteristicas" class="mobile-link block rounded-xl px-3 py-3 text-sm font-medium text-slate-700 transition-all duration-300 hover:bg-slate-50 hover:text-brand-700">Características</a>
+        <a href="#como-funciona" class="mobile-link block rounded-xl px-3 py-3 text-sm font-medium text-slate-700 transition-all duration-300 hover:bg-slate-50 hover:text-brand-700">Cómo funciona</a>
+        <a href="#consejos" class="mobile-link block rounded-xl px-3 py-3 text-sm font-medium text-slate-700 transition-all duration-300 hover:bg-slate-50 hover:text-brand-700">Consejos de finanzas</a>
+        <a href="#registro" class="mobile-link mt-2 flex items-center justify-center rounded-xl bg-brand-700 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-brand-800">Comenzar ahora</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="relative overflow-hidden pt-32 sm:pt-36">
+      <div class="grid-bg pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"></div>
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="reveal inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold text-brand-700 shadow-soft sm:text-sm">
+            <span class="h-2 w-2 rounded-full bg-brand-500"></span>
+            Organiza tus finanzas de manera sencilla
+          </span>
+          <h1 class="reveal mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-brand-700 sm:text-5xl lg:text-6xl">
+            Tu dinero, claro y bajo control.
+          </h1>
+          <p class="reveal mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Registra tus consumos diarios en segundos, visualiza en qué gastas y alcanza tus metas de ahorro con una app pensada para ti.
+          </p>
+          <div class="reveal mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="#registro" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-7 py-3.5 text-base font-semibold text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-lift sm:w-auto">
+              Comenzar ahora
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+            <a href="https://www.figma.com/proto/bYvPnPPkF1zDV9RYpjBM13/APP-BBVA-2026?node-id=73-12364&p=f&t=RtR8U33ZFhqZp1hD-1&scaling=min-zoom&content-scaling=fixed&page-id=41%3A2225&starting-point-node-id=73%3A12364&show-proto-sidebar=1" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-base font-semibold text-brand-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500 hover:bg-brand-50 sm:w-auto">
+              <i data-lucide="play-circle" class="h-4 w-4"></i>
+              Ver demo
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal relative mx-auto mt-14 max-w-5xl sm:mt-16">
+          <div class="img-wrap overflow-hidden rounded-2xl border border-slate-200 shadow-lift">
+            <img
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=80"
+              alt="Persona usando una aplicación financiera en su teléfono móvil"
+              class="aspect-[4/3] w-full rounded-2xl object-cover sm:aspect-[16/8]"
+              loading="eager"
+              onerror="this.style.visibility='hidden'">
+          </div>
+
+          <div class="floaty absolute -bottom-10 left-1/2 w-[92%] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-lift backdrop-blur sm:-bottom-8 sm:w-[86%] sm:p-5 lg:left-auto lg:right-8 lg:w-auto lg:translate-x-0">
+            <div class="grid grid-cols-3 gap-4 sm:gap-8">
+              <div>
+                <p class="flex items-center gap-1 text-[11px] font-medium text-slate-500 sm:text-xs">
+                  <i data-lucide="trending-down" class="h-3.5 w-3.5 text-brand-500"></i>
+                  Gastos del mes
+                </p>
+                <p class="mt-1 text-lg font-bold tracking-tight text-brand-700 sm:text-2xl">S/ 400</p>
+              </div>
+              <div>
+                <p class="flex items-center gap-1 text-[11px] font-medium text-slate-500 sm:text-xs">
+                  <i data-lucide="wallet" class="h-3.5 w-3.5 text-brand-500"></i>
+                  Presupuesto disponible
+                </p>
+                <p class="mt-1 text-lg font-bold tracking-tight text-brand-700 sm:text-2xl">S/ 1,600</p>
+              </div>
+              <div>
+                <p class="flex items-center gap-1 text-[11px] font-medium text-slate-500 sm:text-xs">
+                  <i data-lucide="target" class="h-3.5 w-3.5 text-brand-500"></i>
+                  Meta de ahorro
+                </p>
+                <p class="mt-1 text-lg font-bold tracking-tight text-brand-700 sm:text-2xl">5%</p>
+              </div>
+            </div>
+            <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div class="h-full w-1/5 rounded-full bg-gradient-to-r from-brand-700 to-brand-500"></div>
+            </div>
+            <p class="mt-2 text-[11px] text-slate-500">Has usado el 20% de tu presupuesto mensual</p>
+          </div>
+        </div>
+      </div>
+      <div class="h-24 sm:h-20"></div>
+    </section>
+
+    <section id="caracteristicas" class="bg-[#F3F4F6] py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-wider text-brand-500">Características</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl">Todo lo que necesitas para administrar mejor tu dinero</h2>
+          <p class="mt-4 text-base text-slate-600 sm:text-lg">Herramientas simples que te dan claridad sobre tus finanzas desde el primer día.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-3">
+          <article class="reveal group rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-7">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-all duration-300 group-hover:bg-brand-700 group-hover:text-white">
+              <i data-lucide="bar-chart-3" class="h-6 w-6"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-brand-700">Control de gastos en tiempo real</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">Registra tus consumos diarios y visualiza cuánto dinero gastas en cada categoría.</p>
+            <div class="mt-6 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div>
+                <div class="flex justify-between text-xs font-medium text-slate-600"><span>Alimentación</span><span>S/ 180</span></div>
+                <div class="mt-1.5 h-1.5 rounded-full bg-slate-200"><div class="h-full w-[45%] rounded-full bg-brand-700"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-medium text-slate-600"><span>Transporte</span><span>S/ 120</span></div>
+                <div class="mt-1.5 h-1.5 rounded-full bg-slate-200"><div class="h-full w-[30%] rounded-full bg-brand-500"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-medium text-slate-600"><span>Ocio</span><span>S/ 100</span></div>
+                <div class="mt-1.5 h-1.5 rounded-full bg-slate-200"><div class="h-full w-[25%] rounded-full bg-brand-600"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal group rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-7">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-all duration-300 group-hover:bg-brand-700 group-hover:text-white">
+              <i data-lucide="layout-dashboard" class="h-6 w-6"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-brand-700">Gestión intuitiva de tus finanzas</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">Accede fácilmente a tus movimientos, presupuestos y gastos desde una interfaz sencilla.</p>
+            <ul class="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-slate-50 px-4">
+              <li class="flex items-center justify-between py-3 text-xs">
+                <span class="flex items-center gap-2 font-medium text-slate-700"><i data-lucide="coffee" class="h-4 w-4 text-brand-500"></i>Café</span>
+                <span class="font-semibold text-slate-600">- S/ 12.00</span>
+              </li>
+              <li class="flex items-center justify-between py-3 text-xs">
+                <span class="flex items-center gap-2 font-medium text-slate-700"><i data-lucide="bus" class="h-4 w-4 text-brand-500"></i>Pasaje</span>
+                <span class="font-semibold text-slate-600">- S/ 8.50</span>
+              </li>
+              <li class="flex items-center justify-between py-3 text-xs">
+                <span class="flex items-center gap-2 font-medium text-slate-700"><i data-lucide="shopping-basket" class="h-4 w-4 text-brand-500"></i>Supermercado</span>
+                <span class="font-semibold text-slate-600">- S/ 64.90</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="reveal group rounded-2xl border border-slate-200 bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-7">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-all duration-300 group-hover:bg-brand-700 group-hover:text-white">
+              <i data-lucide="target" class="h-6 w-6"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-brand-700">Metas de ahorro personalizadas</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">Crea objetivos financieros, asigna porcentajes de tu sueldo y sigue tu progreso.</p>
+            <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div class="flex items-center justify-between text-xs font-medium text-slate-700">
+                <span class="flex items-center gap-2"><i data-lucide="plane" class="h-4 w-4 text-brand-500"></i>Viaje a Cusco</span>
+                <span class="font-semibold text-brand-700">62%</span>
+              </div>
+              <div class="mt-3 h-2 rounded-full bg-slate-200"><div class="h-full w-[62%] rounded-full bg-gradient-to-r from-brand-700 to-brand-500"></div></div>
+              <p class="mt-3 text-[11px] text-slate-500">Destinas el 5% de tu sueldo cada mes</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="bg-white py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-wider text-brand-500">Cómo funciona</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl">De tu primer gasto a tu primera meta en 3 pasos</h2>
+          <p class="mt-4 text-base text-slate-600 sm:text-lg">Sin hojas de cálculo ni procesos complicados. Solo abre la app y empieza.</p>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-3">
+          <article class="reveal group relative rounded-2xl border border-slate-200 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+            <span class="text-5xl font-extrabold tracking-tight text-brand-100 transition-all duration-300 group-hover:text-brand-500/40">01</span>
+            <div class="mt-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-700 text-white">
+              <i data-lucide="pencil-line" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-brand-700">Registra tus consumos</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">Anota cada gasto en segundos: monto, categoría y fecha. Todo en una pantalla.</p>
+          </article>
+
+          <article class="reveal group relative rounded-2xl border border-slate-200 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+            <span class="text-5xl font-extrabold tracking-tight text-brand-100 transition-all duration-300 group-hover:text-brand-500/40">02</span>
+            <div class="mt-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-700 text-white">
+              <i data-lucide="pie-chart" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-brand-700">Visualiza tus gastos</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">Gráficos claros te muestran a dónde va tu dinero y cuánto presupuesto te queda.</p>
+          </article>
+
+          <article class="reveal group relative rounded-2xl border border-slate-200 bg-white p-7 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+            <span class="text-5xl font-extrabold tracking-tight text-brand-100 transition-all duration-300 group-hover:text-brand-500/40">03</span>
+            <div class="mt-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-700 text-white">
+              <i data-lucide="piggy-bank" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-bold tracking-tight text-brand-700">Cumple tus metas</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">Define objetivos, asigna un porcentaje de tu sueldo y mira cómo avanzas cada mes.</p>
+          </article>
+        </div>
+
+        <div class="reveal mt-10 grid gap-5 sm:grid-cols-2">
+          <div class="img-wrap overflow-hidden rounded-2xl border border-slate-200 shadow-soft">
+            <img
+              src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80"
+              alt="Calculadora y documentos para planificar el presupuesto"
+              class="aspect-[16/10] w-full rounded-2xl object-cover transition-all duration-300 hover:scale-[1.02]"
+              loading="lazy"
+              onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="img-wrap overflow-hidden rounded-2xl border border-slate-200 shadow-soft">
+            <img
+              src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80"
+              alt="Monedas y billetes representando el ahorro personal"
+              class="aspect-[16/10] w-full rounded-2xl object-cover transition-all duration-300 hover:scale-[1.02]"
+              loading="lazy"
+              onerror="this.style.visibility='hidden'">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-slate-200 bg-[#F3F4F6] py-14 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal grid gap-8 text-center sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-slate-200">
+          <div class="px-6">
+            <p class="text-4xl font-extrabold tracking-tight text-brand-700 sm:text-5xl">&lt; 10 s</p>
+            <p class="mt-2 text-sm font-medium text-slate-600">para registrar un gasto</p>
+          </div>
+          <div class="px-6">
+            <p class="text-4xl font-extrabold tracking-tight text-brand-700 sm:text-5xl">+10</p>
+            <p class="mt-2 text-sm font-medium text-slate-600">categorías de gasto personalizables</p>
+          </div>
+          <div class="px-6">
+            <p class="text-4xl font-extrabold tracking-tight text-brand-700 sm:text-5xl">100%</p>
+            <p class="mt-2 text-sm font-medium text-slate-600">enfocado en tus metas de ahorro</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="consejos" class="bg-white py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p class="text-sm font-semibold uppercase tracking-wider text-brand-500">Consejos de finanzas</p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl">Hábitos simples que hacen crecer tus ahorros</h2>
+        </div>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-3">
+          <article class="reveal group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=900&q=80"
+                alt="Plantas creciendo sobre monedas, símbolo de ahorro"
+                class="aspect-[16/10] w-full rounded-t-2xl object-cover transition-all duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+                onerror="this.style.visibility='hidden'">
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold tracking-tight text-brand-700">Págate primero a ti</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">Separa tu porcentaje de ahorro apenas recibas tu sueldo, antes de empezar a gastar.</p>
+            </div>
+          </article>
+
+          <article class="reveal group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80"
+                alt="Tarjeta y teléfono para controlar compras"
+                class="aspect-[16/10] w-full rounded-t-2xl object-cover transition-all duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+                onerror="this.style.visibility='hidden'">
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold tracking-tight text-brand-700">Anota todo, incluso lo pequeño</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">Los gastos hormiga suman. Registrarlos a diario te muestra dónde puedes recortar sin esfuerzo.</p>
+            </div>
+          </article>
+
+          <article class="reveal group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
+            <div class="img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80"
+                alt="Persona planificando sus finanzas en un escritorio"
+                class="aspect-[16/10] w-full rounded-t-2xl object-cover transition-all duration-300 group-hover:scale-[1.03]"
+                loading="lazy"
+                onerror="this.style.visibility='hidden'">
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold tracking-tight text-brand-700">Revisa tu mes cada semana</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">Dedica 5 minutos semanales a comparar tu presupuesto con tus gastos reales y ajusta a tiempo.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="registro" class="bg-[#F3F4F6] py-20 sm:py-28">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="reveal relative overflow-hidden rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-lift sm:px-14 sm:py-16">
+          <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand-100 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-brand-50 blur-3xl"></div>
+
+          <div class="relative">
+            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-700 text-white shadow-soft">
+              <i data-lucide="piggy-bank" class="h-7 w-7"></i>
+            </span>
+            <h2 class="mt-6 text-3xl font-extrabold tracking-tight text-brand-700 sm:text-4xl">Empieza hoy a organizar tu dinero</h2>
+            <p class="mx-auto mt-4 max-w-xl text-base text-slate-600 sm:text-lg">Déjanos tu correo o WhatsApp y te avisaremos cuando Mis ahorros esté lista para ti.</p>
+
+            <form id="lead-form" class="mx-auto mt-8 max-w-xl" novalidate>
+              <div class="flex flex-col gap-3 sm:flex-row">
+                <label for="contacto" class="sr-only">Correo electrónico o WhatsApp</label>
+                <input
+                  id="contacto"
+                  name="contacto"
+                  type="text"
+                  inputmode="email"
+                  autocomplete="email"
+                  placeholder="Tu correo o número de WhatsApp"
+                  class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-base text-slate-800 placeholder-slate-400 shadow-sm outline-none transition-all duration-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15">
+                <button
+                  id="lead-btn"
+                  type="submit"
+                  class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3.5 text-base font-semibold text-white shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-800 hover:shadow-lift disabled:cursor-not-allowed disabled:opacity-70">
+                  <span id="lead-btn-text">Comenzar a organizar mis finanzas</span>
+                </button>
+              </div>
+              <p id="lead-error" class="mt-3 hidden text-sm font-medium text-red-600" role="alert"></p>
+              <p class="mt-4 text-xs text-slate-500">Sin spam. Solo te escribiremos para avisarte del lanzamiento.</p>
+            </form>
+
+            <div id="lead-success" class="mx-auto mt-8 hidden max-w-xl rounded-2xl border border-slate-200 bg-brand-50 p-6 text-left sm:text-center" role="status" aria-live="polite">
+              <div class="flex flex-col items-start gap-4 sm:items-center">
+                <span class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-700 text-white">
+                  <i data-lucide="check" class="h-6 w-6"></i>
+                </span>
+                <div>
+                  <p class="text-lg font-bold text-brand-700">¡Listo, ya estás dentro!</p>
+                  <p id="lead-success-text" class="mt-1 text-sm text-slate-600"></p>
+                </div>
+                <button id="lead-reset" type="button" class="text-sm font-semibold text-brand-500 transition-all duration-300 hover:text-brand-700">Registrar otro contacto</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <a href="#inicio" class="flex items-center gap-2 text-brand-700">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 text-white">
+            <i data-lucide="piggy-bank" class="h-4 w-4"></i>
+          </span>
+          <span class="text-lg font-extrabold tracking-tight">Mis ahorros</span>
+        </a>
+
+        <nav class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-slate-600" aria-label="Enlaces del pie de página">
+          <a href="#caracteristicas" class="transition-all duration-300 hover:text-brand-700">Características</a>
+          <a href="#como-funciona" class="transition-all duration-300 hover:text-brand-700">Cómo funciona</a>
+          <a href="#consejos" class="transition-all duration-300 hover:text-brand-700">Consejos de finanzas</a>
+          <a href="#registro" class="transition-all duration-300 hover:text-brand-700">Comenzar</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-700">
+            <i data-lucide="instagram" class="h-4 w-4"></i>
+          </a>
+          <a href="#" aria-label="Facebook" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-700">
+            <i data-lucide="facebook" class="h-4 w-4"></i>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-700">
+            <i data-lucide="linkedin" class="h-4 w-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-slate-200 pt-6 text-center text-xs text-slate-500 md:text-left">
+        <p>&copy; <span id="year"></span> Mis ahorros. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var menuBtn = document.getElementById('menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var iconOpen = document.getElementById('icon-open');
+    var iconClose = document.getElementById('icon-close');
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    }
+
+    menuBtn.addEventListener('click', function () {
+      setMenu(mobileMenu.classList.contains('hidden'));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(function (link) {
+      link.addEventListener('click', function () { setMenu(false); });
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 768) { setMenu(false); }
+    });
+
+    var revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(function (el) { observer.observe(el); });
+    } else {
+      revealItems.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+
+    var form = document.getElementById('lead-form');
+    var input = document.getElementById('contacto');
+    var btn = document.getElementById('lead-btn');
+    var btnText = document.getElementById('lead-btn-text');
+    var errorBox = document.getElementById('lead-error');
+    var successBox = document.getElementById('lead-success');
+    var successText = document.getElementById('lead-success-text');
+    var resetBtn = document.getElementById('lead-reset');
+
+    function validate(value) {
+      var v = value.trim();
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      var digits = v.replace(/[\s\-\(\)]/g, '');
+      var phoneOk = /^(\+?51)?9\d{8}$/.test(digits);
+      if (emailOk) { return { ok: true, type: 'correo', value: v }; }
+      if (phoneOk) { return { ok: true, type: 'WhatsApp', value: v }; }
+      return { ok: false };
+    }
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.remove('hidden');
+      input.classList.add('border-red-400');
+      input.setAttribute('aria-invalid', 'true');
+    }
+
+    function clearError() {
+      errorBox.classList.add('hidden');
+      input.classList.remove('border-red-400');
+      input.removeAttribute('aria-invalid');
+    }
+
+    input.addEventListener('input', clearError);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var result = validate(input.value);
+      if (!result.ok) {
+        showError('Ingresa un correo válido o un número de WhatsApp de 9 dígitos.');
+        input.focus();
+        return;
+      }
+      clearError();
+      btn.disabled = true;
+      btnText.textContent = 'Enviando...';
+      setTimeout(function () {
+        form.classList.add('hidden');
+        successText.textContent = 'Te escribiremos a tu ' + result.type + ' (' + result.value + ') con los siguientes pasos para comenzar a organizar tus finanzas.';
+        successBox.classList.remove('hidden');
+        btn.disabled = false;
+        btnText.textContent = 'Comenzar a organizar mis finanzas';
+        lucide.createIcons();
+      }, 700);
+    });
+
+    resetBtn.addEventListener('click', function () {
+      successBox.classList.add('hidden');
+      form.classList.remove('hidden');
+      form.reset();
+      input.focus();
+    });
+  </script>
+</body>
+</html>
